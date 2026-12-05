@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boomi — Privacy Policy</title>
+    <style>
+        body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #23272a; background: #fff; }
+        h1 { color: #7289da; }
+        h2 { margin-top: 32px; color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 8px; }
+        .lang-switch { margin: 20px 0; }
+        .lang-switch a { color: #7289da; text-decoration: none; font-weight: 600; }
+        hr { border: none; border-top: 1px solid #eee; margin: 30px 0; }
+    </style>
+</head>
+<body>
+    <h1>Boomi — Privacy Policy</h1>
+    <p><strong>Last updated:</strong> December 5, 2026</p>
+    <p class="lang-switch"><a href="privacy.html#ar">العربية (انقر هنا لقراءة السياسة بالعربية)</a></p>
+
+    <h2>1. Introduction</h2>
+    <p>Boomi is a Discord bot that translates Discord messages into a user's chosen language. It is run by its owner ("we"). This policy explains what data the bot processes, where that data goes, what we keep, and for how long. It applies to the bot's commands and to the features that server administrators enable (auto-translate and the translation bridge).</p>
+
+    <h2>2. Content We Process</h2>
+    <p><strong>Requested translations.</strong> When you use <code>/translate</code>, a message menu, or <code>!translate</code>, the bot reads the embeds of the message you chose (title, description, fields, footer) and translates them.</p>
+    <p><strong>Auto-translate.</strong> In a channel where an administrator has enabled <code>/auto</code>, the bot reads new messages from other bots in that channel and translates their embeds automatically, without a command from each reader.</p>
+    <p><strong>Translation bridge.</strong> In channels linked with <code>/bridge</code>, the bot reads ordinary member messages (not bot messages), translates them, and re-posts them in the linked channel (which may be in another server) through a webhook, using the author's display name and avatar. Attachments are ignored. To keep edits and deletions in sync, the bot keeps message IDs and the author's display name in memory for a limited number of recent messages; this is cleared when the bot restarts. Messages sent to channels in other servers are visible to the members of those channels.</p>
+    <p><strong>Message content access.</strong> To do this, Boomi uses Discord's Message Content intent. It only acts on messages as described above: the message you ask it to translate, messages in channels where auto-translate or the bridge was enabled, and commands addressed to it.</p>
+
+    <h2>3. Translation Providers and Your API Key</h2>
+    <p>Boomi has no translation engine of its own. The text to translate is sent to the provider selected by the person whose API key is used, together with an instruction to translate it. Supported providers are DeepL, Google Cloud Translation, OpenAI, OpenAI-compatible services (Groq, OpenRouter, Mistral AI, DeepSeek, Google Gemini), and a custom OpenAI-compatible endpoint if you configure one. If you set a backup provider, the text may be sent to it when your main provider fails.</p>
+    <p>For on-request translations, this is the provider and key of the person who made the request. For auto-translate and the bridge, it is the provider and key of the administrator who set the feature up. Each provider processes the text under its own terms and privacy policy, which we do not control. We do not use translated content to train machine-learning models; check your provider's policy for how it treats the data you send it.</p>
+
+    <h2>4. Data We Store</h2>
+    <ul>
+        <li><strong>Language preferences:</strong> your Discord user ID with your chosen translation language and interface language.</li>
+        <li><strong>Allowed bots list:</strong> your user ID with the list of bots whose messages you allow Boomi to translate for you.</li>
+        <li><strong>Personal glossary:</strong> your user ID with the terms and replacements you save.</li>
+        <li><strong>API keys:</strong> the keys you add, together with the provider, your choice of main and backup provider, and any custom endpoint address or model name you set. Keys are stored encrypted, are never shown back to you in full, and are not included in backups.</li>
+        <li><strong>Server settings:</strong> for servers where administrators configure the bot: server and channel IDs, the default language, interface language, allowed translation channels, auto-translate channels, the bridge configuration (including link codes), and the user ID of the administrator who enabled auto-translate or the bridge, because their key is used.</li>
+        <li><strong>Usage records:</strong> for each day, user, server, and provider type: the number of translation requests and the number of characters. These records contain no message text and no usernames.</li>
+        <li><strong>Auto-translate error log:</strong> server and channel IDs, an error type, a short technical detail, and a counter. It is visible to administrators through <code>/auto log</code> and to the owner, is limited to the most recent entries per server, and entries are removed after 14 days.</li>
+        <li><strong>Operational log:</strong> a text log of bot events and errors used for maintenance. It can include Discord usernames, user IDs, server and channel IDs, and technical error information. We do not intentionally log the text of messages being translated. The log is trimmed automatically when it reaches a size limit.</li>
+    </ul>
+
+    <h2>5. Temporary Storage of Translated Text</h2>
+    <p>Translations are not saved to a database or file. However, to avoid repeating requests, the bot keeps a cache in memory containing the text and its translation. The cache is shared between users: if the same text was already translated into the same language, the stored result may be returned to another user without calling a provider. The cache is cleared when the bot restarts, which happens regularly (by default once a day).</p>
+
+    <h2>6. What We Do Not Do</h2>
+    <ul>
+        <li>We do not save message or embed text to a database or file.</li>
+        <li>We do not sell, share, or rent your data to third parties for marketing.</li>
+        <li>We do not use your content to train AI models.</li>
+        <li>We do not use your API key for anyone else's requests, except the auto-translate and bridge features that you, as an administrator, enable yourself.</li>
+        <li>We do not read messages outside the cases described in section 2.</li>
+    </ul>
+
+    <h2>7. Backups and Retention</h2>
+    <ul>
+        <li>Preferences, allowed bots, glossaries, server settings, and auto-translate counters are kept until you or an administrator remove them, or until you ask us to delete them.</li>
+        <li>These records are copied into backups every few hours (by default every 6 hours, keeping the most recent 28 copies, about 7 days). Deleted data therefore remains in backups until they rotate out. API keys are never included in backups.</li>
+        <li>API keys are kept until you delete them with <code>/api-key remove</code>.</li>
+        <li>Usage records are kept for statistics and fair-use review; they contain only IDs and counts.</li>
+        <li>When Boomi is removed from a server, that server's bridge setup is removed. You can ask us to delete the rest of the server's settings.</li>
+    </ul>
+
+    <h2>8. Support</h2>
+    <p>Boomi has no premium tier and does not process payments. If you choose to support the project through the optional <code>/support</code> link, that happens on an external page under that page's own privacy policy, and we do not receive any data from the bot about it.</p>
+
+    <h2>9. Security</h2>
+    <p>API keys are encrypted at rest, kept out of backups, and removed from error messages before they are logged. The bot refuses custom endpoints that point to private or internal network addresses. No system is perfectly secure, so use a key with spending limits where your provider allows it.</p>
+
+    <h2>10. Your Rights and Choices</h2>
+    <ul>
+        <li><code>/api-key remove</code> deletes a saved key.</li>
+        <li><code>/glossary remove</code> deletes glossary terms, one by one or from a file.</li>
+        <li><code>/setup</code>, <code>/auto disable</code>, and <code>/bridge remove</code> let administrators remove their server's settings, auto-translate, and bridge.</li>
+        <li>To request deletion of everything we store about you (your language preferences, bot list, glossary, API keys, and records linked to your user ID), contact us through the support server. Deleting your data may reset your language settings and saved keys.</li>
+    </ul>
+
+    <h2>11. Children</h2>
+    <p>Boomi is intended for people who meet Discord's minimum age requirement. We do not knowingly collect data from anyone below that age.</p>
+
+    <h2>12. Changes</h2>
+    <p>We may update this policy. The "Last updated" date above shows the latest version, and continued use of the bot after a change means you accept the updated policy.</p>
+
+    <h2>13. Contact</h2>
+    <p>For privacy questions or deletion requests, join the Boomi Support Server (linked in the bot's application page on Discord).</p>
+
+    <hr>
+    <div id="ar" dir="rtl" lang="ar">
+        <p><strong>آخر تحديث:</strong> ٥ ديسمبر ٢٠٢٦</p>
+
+        <h2>١. مقدمة</h2>
+        <p>Boomi هو بوت ديسكورد يترجم رسائل ديسكورد إلى اللغة التي يختارها المستخدم، ويديره مالكه ("نحن"). توضح هذه السياسة ما يعالجه البوت من بيانات، وإلى أين تذهب، وما الذي نحتفظ به ولمدة كم. وهي تسري على أوامر البوت وعلى الميزات التي يفعّلها مشرفو السيرفرات (الترجمة التلقائية وجسر الترجمة).</p>
+
+        <h2>٢. المحتوى الذي نعالجه</h2>
+        <p><strong>الترجمات المطلوبة.</strong> عند استخدام <code>/translate</code> أو قائمة الرسالة أو <code>!translate</code>، يقرأ البوت إمبيدات الرسالة التي اخترتها (العنوان والوصف والحقول والتذييل) ويترجمها.</p>
+        <p><strong>الترجمة التلقائية.</strong> في قناة فعّل فيها مشرف <code>/auto</code>، يقرأ البوت رسائل البوتات الأخرى الجديدة في تلك القناة ويترجم إمبيداتها تلقائيًا، دون أن يطلب كل قارئ ذلك بأمر.</p>
+        <p><strong>جسر الترجمة.</strong> في القنوات المربوطة بـ <code>/bridge</code>، يقرأ البوت رسائل الأعضاء العادية (لا رسائل البوتات)، ويترجمها، ويعيد نشرها في القناة المربوطة (وقد تكون في سيرفر آخر) عبر webhook باسم الكاتب وصورته. تُتجاهل المرفقات. ولمزامنة التعديل والحذف يحتفظ البوت في الذاكرة بمعرّفات الرسائل واسم عرض الكاتب لعدد محدود من الرسائل الأخيرة، ويُمسح ذلك عند إعادة تشغيل البوت. والرسائل المرسلة إلى قنوات في سيرفرات أخرى يراها أعضاء تلك القنوات.</p>
+        <p><strong>الوصول إلى محتوى الرسائل.</strong> لأداء ذلك يستخدم Boomi صلاحية Message Content من ديسكورد. ولا يتصرف إلا في الحالات الموضحة أعلاه: الرسالة التي تطلب ترجمتها، والرسائل في القنوات التي فُعّلت فيها الترجمة التلقائية أو الجسر، والأوامر الموجهة إليه.</p>
+
+        <h2>٣. مزوّدو الترجمة ومفتاح API الخاص بك</h2>
+        <p>لا يملك Boomi محرك ترجمة خاصًا به. يُرسل النص المطلوب ترجمته إلى المزوّد الذي اختاره صاحب المفتاح المستخدم، مع تعليمة بترجمته. المزوّدون المدعومون هم DeepL وGoogle Cloud Translation وOpenAI والخدمات المتوافقة معها (Groq وOpenRouter وMistral AI وDeepSeek وGoogle Gemini)، ورابط مخصص متوافق مع OpenAI إن أعددته. وإذا حددت مزوّدًا احتياطيًا فقد يُرسل النص إليه عند فشل مزوّدك الأساسي.</p>
+        <p>في الترجمات المطلوبة يكون المزوّد والمفتاح هما لمن أرسل الطلب. وفي الترجمة التلقائية والجسر يكونان للمشرف الذي أعدّ الميزة. يعالج كل مزوّد النص وفق شروطه وسياسة خصوصيته، ولا نتحكم بها. نحن لا نستخدم المحتوى المترجم لتدريب نماذج تعلّم آلي؛ راجع سياسة مزوّدك لمعرفة كيف يتعامل مع ما ترسله إليه.</p>
+
+        <h2>٤. البيانات التي نخزنها</h2>
+        <ul>
+            <li><strong>تفضيلات اللغة:</strong> معرّف ديسكورد الخاص بك مع لغة الترجمة ولغة الواجهة التي اخترتهما.</li>
+            <li><strong>قائمة البوتات المسموحة:</strong> معرّفك مع قائمة البوتات التي تسمح لـ Boomi بترجمة رسائلها لك.</li>
+            <li><strong>القاموس الشخصي:</strong> معرّفك مع المصطلحات والبدائل التي تحفظها.</li>
+            <li><strong>مفاتيح API:</strong> المفاتيح التي تضيفها، مع المزوّد واختيارك للمزوّد الأساسي والاحتياطي وأي رابط مخصص أو اسم موديل تحدده. تُخزَّن المفاتيح مشفّرة، ولا تُعرض لك كاملة مرة أخرى، ولا تدخل في النسخ الاحتياطية.</li>
+            <li><strong>إعدادات السيرفر:</strong> للسيرفرات التي يضبط مشرفوها البوت: معرّفات السيرفر والقنوات، واللغة الافتراضية، ولغة الواجهة، وقنوات الترجمة المسموحة، وقنوات الترجمة التلقائية، وإعداد الجسر (بما فيه رموز الربط)، ومعرّف المشرف الذي فعّل الترجمة التلقائية أو الجسر لأن مفتاحه هو المستخدم.</li>
+            <li><strong>سجلات الاستخدام:</strong> لكل يوم ومستخدم وسيرفر ونوع مزوّد: عدد طلبات الترجمة وعدد الأحرف. لا تحتوي هذه السجلات على نص رسائل ولا أسماء مستخدمين.</li>
+            <li><strong>سجل أخطاء الترجمة التلقائية:</strong> معرّفات السيرفر والقناة، ونوع الخطأ، وتفصيل تقني قصير، وعدّاد. يراه المشرفون عبر <code>/auto log</code> والمالك، ويقتصر على أحدث الإدخالات لكل سيرفر، وتُحذف الإدخالات بعد ١٤ يومًا.</li>
+            <li><strong>سجل التشغيل:</strong> سجل نصي لأحداث البوت وأخطائه يُستخدم للصيانة. قد يتضمن أسماء مستخدمي ديسكورد ومعرّفاتهم ومعرّفات السيرفرات والقنوات ومعلومات تقنية عن الأخطاء. لا نسجّل عمدًا نص الرسائل التي تُترجم. ويُقصّ السجل تلقائيًا عند بلوغه حدًا معينًا من الحجم.</li>
+        </ul>
+
+        <h2>٥. التخزين المؤقت للنص المترجم</h2>
+        <p>لا تُحفظ الترجمات في قاعدة بيانات أو ملف. لكن لتفادي تكرار الطلبات يحتفظ البوت في الذاكرة بذاكرة مؤقتة (كاش) تحتوي على النص وترجمته. وهذه الذاكرة مشتركة بين المستخدمين: إذا سبقت ترجمة النص نفسه إلى اللغة نفسها، فقد تُعاد النتيجة المخزنة لمستخدم آخر دون استدعاء أي مزوّد. وتُمسح الذاكرة عند إعادة تشغيل البوت، وهو يحدث دوريًا (افتراضيًا مرة يوميًا).</p>
+
+        <h2>٦. ما لا نفعله</h2>
+        <ul>
+            <li>لا نحفظ نص الرسائل أو الإمبيدات في قاعدة بيانات أو ملف.</li>
+            <li>لا نبيع بياناتك ولا نشاركها ولا نؤجرها لأطراف ثالثة لأغراض تسويقية.</li>
+            <li>لا نستخدم محتواك لتدريب نماذج الذكاء الاصطناعي.</li>
+            <li>لا نستخدم مفتاح API الخاص بك لطلبات غيرك، إلا في ميزتَي الترجمة التلقائية والجسر اللتين تفعّلهما أنت بصفتك مشرفًا.</li>
+            <li>لا نقرأ رسائل خارج الحالات الموضحة في القسم ٢.</li>
+        </ul>
+
+        <h2>٧. النسخ الاحتياطي والاحتفاظ بالبيانات</h2>
+        <ul>
+            <li>تُحفظ التفضيلات والبوتات المسموحة والقواميس وإعدادات السيرفرات وعدّادات الترجمة التلقائية حتى تحذفها أنت أو مشرف، أو حتى تطلب منا حذفها.</li>
+            <li>تُنسخ هذه السجلات إلى نسخ احتياطية كل بضع ساعات (افتراضيًا كل ٦ ساعات مع الاحتفاظ بآخر ٢٨ نسخة، أي نحو ٧ أيام). لذلك تبقى البيانات المحذوفة في النسخ الاحتياطية إلى أن تنتهي دورتها. ولا تدخل مفاتيح API في النسخ الاحتياطية أبدًا.</li>
+            <li>تبقى مفاتيح API حتى تحذفها بـ <code>/api-key remove</code>.</li>
+            <li>تُحفظ سجلات الاستخدام للإحصاءات ومراجعة الاستخدام العادل، وهي لا تحتوي إلا معرّفات وأعدادًا.</li>
+            <li>عند إزالة Boomi من سيرفر يُزال إعداد الجسر الخاص به. ويمكنك أن تطلب منا حذف بقية إعدادات السيرفر.</li>
+        </ul>
+
+        <h2>٨. الدعم</h2>
+        <p>لا توجد في Boomi خطة بريميوم، ولا يعالج البوت المدفوعات. وإن اخترت دعم المشروع عبر رابط <code>/support</code> الاختياري، فذلك يتم في صفحة خارجية تحكمها سياسة خصوصيتها، ولا يصلنا من البوت أي بيانات عن ذلك.</p>
+
+        <h2>٩. الأمان</h2>
+        <p>تُشفَّر مفاتيح API أثناء التخزين، وتُبعد عن النسخ الاحتياطية، وتُزال من رسائل الأخطاء قبل تسجيلها. ويرفض البوت الروابط المخصصة التي تشير إلى عناوين شبكة خاصة أو داخلية. لا يوجد نظام آمن تمامًا، لذا استخدم مفتاحًا بحدود إنفاق حيث يتيح مزوّدك ذلك.</p>
+
+        <h2>١٠. حقوقك وخياراتك</h2>
+        <ul>
+            <li><code>/api-key remove</code> يحذف مفتاحًا محفوظًا.</li>
+            <li><code>/glossary remove</code> يحذف مصطلحات القاموس، واحدًا واحدًا أو من ملف.</li>
+            <li><code>/setup</code> و<code>/auto disable</code> و<code>/bridge remove</code> تتيح للمشرفين إزالة إعدادات سيرفرهم والترجمة التلقائية والجسر.</li>
+            <li>لطلب حذف كل ما نخزنه عنك (تفضيلات اللغة وقائمة البوتات والقاموس ومفاتيح API والسجلات المرتبطة بمعرّفك)، تواصل معنا عبر سيرفر الدعم. وحذف بياناتك قد يُعيد ضبط إعدادات اللغة والمفاتيح المحفوظة.</li>
+        </ul>
+
+        <h2>١١. الأطفال</h2>
+        <p>Boomi موجّه لمن يستوفون الحد الأدنى للعمر الذي تشترطه ديسكورد. ولا نجمع عمدًا بيانات من أي شخص دون هذا العمر.</p>
+
+        <h2>١٢. التعديلات</h2>
+        <p>قد نحدّث هذه السياسة. يبيّن تاريخ "آخر تحديث" أعلاه أحدث نسخة، واستمرار استخدام البوت بعد أي تعديل يعني قبولك السياسة المحدّثة.</p>
+
+        <h2>١٣. التواصل</h2>
+        <p>لأي استفسار عن الخصوصية أو طلبات الحذف، انضم إلى سيرفر دعم Boomi (الرابط موجود في صفحة التطبيق على ديسكورد).</p>
+    </div>
+</body>
+</html>
