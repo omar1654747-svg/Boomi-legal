@@ -15,18 +15,18 @@
 </head>
 <body>
     <h1>Boomi — Terms of Service</h1>
-    <p><strong>Last updated:</strong> December 7, 2026</p>
+    <p><strong>Last updated:</strong> December 8, 2026</p>
     <p class="lang-switch"><a href="tos.html#ar">العربية (انقر هنا لقراءة الشروط بالعربية)</a></p>
 
     <h2>1. Acceptance of Terms</h2>
-    <p>By inviting Boomi to a server, using its commands, or being a member of a channel where a server administrator has enabled one of its features, you agree to these terms and to Discord's Terms of Service and Community Guidelines. You must meet Discord's minimum age requirement to use Boomi.</p>
+    <p>By inviting Boomi to a server, using its commands, or being a member of a channel where a server administrator has enabled one of its features, you agree to these terms and to Discord's Terms of Service and Community Guidelines. You must be at least 13, or the higher minimum age required in your country, to use Boomi.</p>
 
     <h2>2. What the Bot Does</h2>
     <p>Boomi translates Discord messages into a language you choose. It works in the following ways:</p>
     <ul>
         <li><strong>On request:</strong> using <code>/translate</code>, the "Translate" and "Translate privately" message menus, or the <code>!translate</code> command, Boomi translates the embeds of a message (including multi-page and interactive embeds) into your chosen language.</li>
         <li><strong>Auto-translate (<code>/auto</code>):</strong> a server administrator can enable a channel so that new messages from other bots are translated automatically, without a command from each reader.</li>
-        <li><strong>Translation bridge (<code>/bridge</code>):</strong> a server administrator can link two channels, in the same server or in two different servers. Ordinary member messages in a linked channel are translated and re-posted in the other channel through a webhook, using the author's display name and avatar. Attachments are not transferred, and edits and deletions are synchronized.</li>
+        <li><strong>Translation bridge (<code>/bridge</code>):</strong> a server administrator can link two channels, in the same server or in two different servers. Ordinary member messages in a linked channel are translated and re-posted in the other channel through a webhook, using the author's display name and avatar. Attachments are not transferred, and edits and deletions are synchronized. Any member can opt out of having their own messages relayed with <code>/bridge-optout</code>.</li>
         <li><strong>Personal glossary (<code>/glossary</code>):</strong> you can save your own terms and preferred translations, which Boomi applies when it translates for you.</li>
     </ul>
 
@@ -38,6 +38,8 @@
         <li>If you provide a custom endpoint, you are responsible for that service and for what it does with the text sent to it.</li>
     </ul>
     <p><strong>Auto-translate and bridge use the key of the administrator who set them up.</strong> Messages from other people in those channels are translated at that administrator's expense and under their provider account. Administrators who enable these features are responsible for doing so only where it is appropriate and permitted, and, for auto-translate, for informing their members that messages in those channels are processed by Boomi and sent to a translation provider. For the bridge, Boomi itself posts a notice in each linked channel (pinned where it has permission) with a link to the Privacy Policy; administrators must not hide or remove it while the bridge is active.</p>
+    <p>We send text to the translation provider only to have it translated. The provider's handling of it is governed by its terms and the plan attached to the key. Key owners, especially administrators enabling auto-translate or the bridge, must choose a provider and plan that do not use inputs to train models. Some free plans may do so.</p>
+    <p>Do not send passwords, API keys, payment details, ID numbers, health information, or other sensitive data through the bridge or any translation feature. Administrators must not enable the bridge or auto-translate in channels where such data is likely to be shared.</p>
 
     <h2>4. Free Service and Support</h2>
     <p>Boomi is free, and all of its features are available to every user. There are no paid tiers. The optional <code>/support</code> command shows a link for voluntarily supporting the project. Any contribution is made on an external page, is entirely optional, and does not change what you can do with the bot. Boomi does not process payments itself.</p>
@@ -70,17 +72,17 @@
 
     <hr>
     <div id="ar" dir="rtl" lang="ar">
-        <p><strong>آخر تحديث:</strong> ٧ ديسمبر ٢٠٢٦</p>
+        <p><strong>آخر تحديث:</strong> ٨ ديسمبر ٢٠٢٦</p>
 
         <h2>١. قبول الشروط</h2>
-        <p>بدعوة Boomi لسيرفر، أو استخدام أوامره، أو كونك عضوًا في قناة فعّل فيها مشرف السيرفر إحدى ميزاته، فإنك توافق على هذه الشروط وعلى شروط استخدام ديسكورد وقواعد المجتمع الخاصة به. ويجب أن تستوفي الحد الأدنى للعمر الذي تشترطه ديسكورد لاستخدام Boomi.</p>
+        <p>بدعوة Boomi لسيرفر، أو استخدام أوامره، أو كونك عضوًا في قناة فعّل فيها مشرف السيرفر إحدى ميزاته، فإنك توافق على هذه الشروط وعلى شروط استخدام ديسكورد وقواعد المجتمع الخاصة به. يجب ألا يقل عمرك عن ١٣ عامًا، أو الحد الأدنى الأعلى المطلوب في بلدك، لاستخدام Boomi.</p>
 
         <h2>٢. ما يفعله البوت</h2>
         <p>يترجم Boomi رسائل ديسكورد إلى اللغة التي تختارها، ويعمل بالطرق التالية:</p>
         <ul>
             <li><strong>عند الطلب:</strong> عبر <code>/translate</code> أو قائمتَي الرسالة "Translate" و"Translate privately" أو الأمر <code>!translate</code>، يترجم Boomi إمبيدات الرسالة (بما فيها متعددة الصفحات والتفاعلية) إلى لغتك المختارة.</li>
             <li><strong>الترجمة التلقائية (<code>/auto</code>):</strong> يمكن لمشرف السيرفر تفعيل قناة بحيث تُترجم رسائل البوتات الأخرى الجديدة تلقائيًا، دون أن يطلبها كل قارئ.</li>
-            <li><strong>جسر الترجمة (<code>/bridge</code>):</strong> يمكن لمشرف السيرفر ربط قناتين، في السيرفر نفسه أو في سيرفرين مختلفين. تُترجم رسائل الأعضاء العادية في القناة المربوطة وتُعاد إرسالها في القناة الأخرى عبر webhook باسم الكاتب وصورته. لا تُنقل المرفقات، ويُزامَن التعديل والحذف.</li>
+            <li><strong>جسر الترجمة (<code>/bridge</code>):</strong> يمكن لمشرف السيرفر ربط قناتين، في السيرفر نفسه أو في سيرفرين مختلفين. تُترجم رسائل الأعضاء العادية في القناة المربوطة وتُعاد إرسالها في القناة الأخرى عبر webhook باسم الكاتب وصورته. لا تُنقل المرفقات، ويُزامَن التعديل والحذف. ويستطيع أي عضو الانسحاب من نقل رسائله بالأمر <code>/bridge-optout</code>.</li>
             <li><strong>القاموس الشخصي (<code>/glossary</code>):</strong> يمكنك حفظ مصطلحاتك وترجماتها المفضلة، ويطبّقها Boomi عندما يترجم لك.</li>
         </ul>
 
@@ -92,6 +94,8 @@
             <li>إن حددت رابطًا مخصصًا فأنت المسؤول عن تلك الخدمة وعمّا تفعله بالنص المرسل إليها.</li>
         </ul>
         <p><strong>الترجمة التلقائية والجسر يستخدمان مفتاح المشرف الذي أعدّهما.</strong> فرسائل الآخرين في تلك القنوات تُترجم على نفقة هذا المشرف وضمن حسابه لدى المزوّد. والمشرفون الذين يفعّلون هاتين الميزتين مسؤولون عن تفعيلهما حيث يكون ذلك مناسبًا ومسموحًا، وعن إبلاغ أعضائهم، في الترجمة التلقائية، بأن رسائل تلك القنوات يعالجها Boomi وتُرسل إلى مزوّد ترجمة. أما في الجسر فينشر Boomi بنفسه إشعارًا في كل قناة مربوطة (مثبّتًا حيث تتوفر له الصلاحية) مع رابط سياسة الخصوصية، ولا يجوز للمشرفين إخفاؤه أو إزالته ما دام الجسر فعّالًا.</p>
+        <p>نرسل النص إلى مزوّد الترجمة لغرض ترجمته فقط. لكن تعامل المزوّد معه يخضع لشروطه والخطة المرتبطة بالمفتاح. على صاحب المفتاح، وخاصة المشرف الذي يفعّل الترجمة التلقائية أو الجسر، اختيار مزوّد وخطة لا يستخدمان المدخلات في تدريب النماذج. بعض الخطط المجانية قد تفعل ذلك.</p>
+        <p>لا ترسل عبر الجسر أو أي ميزة ترجمة كلمات مرور أو مفاتيح API أو بيانات دفع أو أرقام هوية أو معلومات صحية أو أي بيانات حساسة. وعلى المشرفين عدم تفعيل الجسر أو الترجمة التلقائية في قنوات يُتوقع فيها تداول هذه البيانات.</p>
 
         <h2>٤. خدمة مجانية والدعم</h2>
         <p>Boomi مجاني، وكل ميزاته متاحة لكل المستخدمين، ولا توجد خطط مدفوعة. يعرض أمر <code>/support</code> الاختياري رابطًا لدعم المشروع طوعًا. أي مساهمة تتم في صفحة خارجية، وهي اختيارية تمامًا ولا تغيّر ما يمكنك فعله بالبوت. ولا يعالج Boomi المدفوعات بنفسه.</p>
