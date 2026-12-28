@@ -15,7 +15,7 @@
 </head>
 <body>
     <h1>Boomi — Privacy Policy</h1>
-    <p><strong>Last updated:</strong> December 8, 2026</p>
+    <p><strong>Last updated:</strong> December 28, 2026</p>
     <p class="lang-switch"><a href="privacy.html#ar">العربية (انقر هنا لقراءة السياسة بالعربية)</a></p>
 
     <h2>1. Introduction</h2>
@@ -25,6 +25,7 @@
 
     <h2>2. Content We Process</h2>
     <p><strong>Requested translations.</strong> When you use <code>/translate</code>, a message menu, or <code>!translate</code>, the bot reads the embeds of the message you chose (title, description, fields, footer) and translates them.</p>
+    <p><strong>Image translation.</strong> When you use <code>/photo-translate</code>, the "Translate image" message menu, or <code>!translate photo</code>, the bot downloads the image you chose into memory and sends it to your image provider to read its text. Images are only processed when you ask. Boomi does not save them to a database or file. If you have also added a text translation key with <code>/api-key</code>, the text read from your image is sent to that provider (or your backup provider) to be translated. Do not send images that show passwords, ID documents, payment cards, health information, or other sensitive data.</p>
     <p><strong>Auto-translate.</strong> In a channel where an administrator has enabled <code>/auto</code>, the bot reads new messages from other bots in that channel and translates their embeds automatically, without a command from each reader.</p>
     <p><strong>Translation bridge.</strong> In channels linked with <code>/bridge</code>, the bot reads ordinary member messages (not bot messages), translates them, and re-posts them in the linked channel (which may be in another server) through a webhook, using the author's display name and avatar. Attachments are ignored. Edits, deletions, and emoji reactions on bridged messages are mirrored on the copy. To keep them in sync, the bot keeps the following in memory for up to the 3,000 most recent bridged messages: message IDs, the author's display name and avatar address, and a short fingerprint of the text used to detect edits (not the text itself); this is cleared when the bot restarts. Messages sent to channels in other servers are visible to the members of those channels. Any member can opt out with <code>/bridge-optout</code>: from then on the bot does not relay that member's messages in any server and does not send their text to a translation provider. Messages that were already relayed stay, unless the member deletes or edits the original, which removes the copy.</p>
     <p>Do not send passwords, API keys, payment details, ID numbers, health information, or other sensitive data through the bridge or any translation feature. Administrators must not enable the bridge or auto-translate in channels where such data is likely to be shared.</p>
@@ -33,6 +34,7 @@
 
     <h2>3. Translation Providers and Your API Key</h2>
     <p>Boomi has no translation engine of its own. The text to translate is sent to the provider selected by the person whose API key is used, together with an instruction to translate it. Supported providers are DeepL, Google Cloud Translation, OpenAI, OpenAI-compatible services (Groq, OpenRouter, Mistral AI, DeepSeek, Google Gemini), and a custom OpenAI-compatible endpoint if you configure one. If you set a backup provider, the text may be sent to it when your main provider fails.</p>
+    <p><strong>Image providers.</strong> To translate images you add a separate key with <code>/photo-api set</code> for Groq, Google Gemini, OpenAI, OpenRouter, Mistral AI, or Google Cloud (Vision and Translation). Your image is sent to the provider you choose, under its terms and privacy policy.</p>
     <p>For on-request translations, this is the provider and key of the person who made the request. For auto-translate, it is the provider and key of the administrator who set the feature up. For the bridge, messages written in a channel are translated with the provider and key of the administrator who set up that side of the bridge (in a bridge between two servers, each server's administrator for their own side). Each provider processes the text under its own terms and privacy policy, which we do not control. We do not use translated content to train machine-learning models; check your provider's policy for how it treats the data you send it.</p>
     <p>We send text to the translation provider only to have it translated. The provider's handling of it is governed by its terms and the plan attached to the key. Key owners, especially administrators enabling auto-translate or the bridge, must choose a provider and plan that do not use inputs to train models. Some free plans may do so.</p>
 
@@ -45,6 +47,7 @@
 <li><strong>Allowed bots list:</strong> your user ID with the list of bots whose messages you allow Boomi to translate for you.</li>
         <li><strong>Personal glossary:</strong> your user ID with the terms and replacements you save.</li>
         <li><strong>API keys:</strong> the keys you add, together with the provider, your choice of main and backup provider, and any custom endpoint address or model name you set. Keys are stored encrypted, are never shown back to you in full, and are not included in backups.</li>
+        <li><strong>Image translation key:</strong> the key you add with <code>/photo-api set</code>, with the provider and any model name. It is stored encrypted like your other keys and is not included in backups. Images themselves are not stored.</li>
         <li><strong>Server settings:</strong> for servers where administrators configure the bot: server and channel IDs, the default language, interface language, allowed translation channels, auto-translate channels, the bridge configuration (including link codes), the IDs of the notice messages Boomi posted in bridged channels, and the user ID of the administrator who enabled auto-translate or the bridge, because their key is used.</li>
         <li><strong>Usage records:</strong> for each day, user, server, and provider type: the number of translation requests and the number of characters. These records contain no message text and no usernames. They are deleted automatically after 90 days by default. Boomi also keeps daily totals of requests and characters per provider type, which contain no user or server identifiers.</li>
         <li><strong>Auto-translate error log:</strong> server and channel IDs, an error type, a short technical detail, and a counter. It is visible to administrators through <code>/auto log</code> and to the owner, is limited to the most recent entries per server, and entries are removed after 14 days.</li>
@@ -55,6 +58,7 @@
 
     <h2>5. Temporary Storage of Translated Text</h2>
     <p>Translations are not saved to a database or file. However, to avoid repeating requests, the bot keeps a cache in memory containing the text and its translation. The same cache is used for bridged messages and auto-translated embeds. The cache is shared between users: if the same text was already translated into the same language, the stored result may be returned to another user without calling a provider. The cache is cleared when the bot restarts, which happens regularly (by default once a day).</p>
+    <p>Images and translations returned directly by your image provider are not cached. Text read from your image and translated by your text provider is cached like any other text.</p>
 
     <h2>6. What We Do Not Do</h2>
     <ul>
@@ -69,7 +73,7 @@
     <ul>
         <li>Preferences, allowed bots, glossaries, server settings, and auto-translate counters are kept until you or an administrator remove them, until you delete them with <code>/delete-my-data</code>, or until you ask us to delete them. The exception is your bridge opt-out: it is kept even after <code>/delete-my-data</code>, so that your messages do not start being relayed again. If you want it removed too, turn it off with <code>/bridge-optout</code> before deleting your data.</li>
         <li>These records are copied into encrypted backups every few hours (by default every 6 hours, keeping the most recent 28 copies, about 7 days). Deleted data therefore remains in backups until they rotate out. API keys are never included in backups.</li>
-        <li>API keys are kept until you delete them with <code>/api-key remove</code>.</li>
+        <li>API keys are kept until you delete them with <code>/api-key remove</code>. Your image translation key is kept until you delete it with <code>/photo-api remove</code> or <code>/delete-my-data</code>.</li>
         <li>Usage records are kept for statistics and fair-use review and contain only IDs and counts. They are removed automatically after 90 days by default.</li>
         <li>A bridge is removed when an administrator runs <code>/bridge remove</code>, when one of its channels is deleted, when Boomi is removed from a server, or when the user whose key a side of the bridge uses deletes their data. A bridge between two servers is removed from both, and the notices Boomi posted in the channels are updated to say the bridge has stopped. You can ask us to delete the rest of a server's settings.</li>
     </ul>
@@ -86,6 +90,7 @@
     <h2>10. Your Rights and Choices</h2>
     <ul>
         <li><code>/api-key remove</code> deletes a saved key.</li>
+        <li><code>/photo-api remove</code> deletes your image translation key, and <code>/photo-api status</code> shows which one is saved.</li>
         <li><code>/glossary remove</code> deletes glossary terms, one by one or from a file.</li>
         <li><code>/setup</code>, <code>/auto disable</code>, and <code>/bridge remove</code> let administrators remove their server's settings, auto-translate, and bridge.</li>
 <li><code>/bridge-optout</code> lets any member stop (or resume) the relaying of their own messages through translation bridges, in every server. Without an option it shows your current status.</li>
@@ -100,14 +105,14 @@
     <p>Boomi is not intended for anyone under 13, or under the higher minimum age Discord requires in your country. We do not knowingly collect their data, and will delete it if we learn of it.</p>
 
     <h2>12. Changes</h2>
-    <p>We may update this policy. The "Last updated" date above shows the latest version. For material changes we will announce them in the Boomi Support Server at least 7 days before they take effect. Continued use of the bot after a change takes effect means you accept the updated policy.</p>
+    <p>We may update this policy. The "Last updated" date above shows the latest version. Continued use of the bot after a change takes effect means you accept the updated policy.</p>
 
     <h2>13. Contact</h2>
     <p>For privacy questions or deletion requests, email givvty74@gmail.com or join the Boomi Support Server (linked in the bot's application page on Discord).</p>
 
     <hr>
     <div id="ar" dir="rtl" lang="ar">
-        <p><strong>آخر تحديث:</strong> ٨ ديسمبر ٢٠٢٦</p>
+        <p><strong>آخر تحديث:</strong> ٢٨ ديسمبر ٢٠٢٦</p>
 
         <h2>١. مقدمة</h2>
         <p>Boomi هو بوت ديسكورد يترجم رسائل ديسكورد إلى اللغة التي يختارها المستخدم، ويديره مالكه ("نحن"). توضح هذه السياسة ما يعالجه البوت من بيانات، وإلى أين تذهب، وما الذي نحتفظ به ولمدة كم. وهي تسري على أوامر البوت وعلى الميزات التي يفعّلها مشرفو السيرفرات (الترجمة التلقائية وجسر الترجمة).</p>
@@ -116,6 +121,7 @@
 
         <h2>٢. المحتوى الذي نعالجه</h2>
         <p><strong>الترجمات المطلوبة.</strong> عند استخدام <code>/translate</code> أو قائمة الرسالة أو <code>!translate</code>، يقرأ البوت إمبيدات الرسالة التي اخترتها (العنوان والوصف والحقول والتذييل) ويترجمها.</p>
+        <p><strong>ترجمة الصور.</strong> عند استخدامك <code>/photo-translate</code> أو قائمة الرسالة "Translate image" أو الأمر <code>!translate photo</code>، ينزّل البوت الصورة التي اخترتها في الذاكرة ويرسلها إلى مزوّد الصور الخاص بك لقراءة نصها. لا تُعالج صورك إلا بطلبك، ولا يحفظها Boomi في قاعدة بيانات أو ملف. وإن كنت قد أضفت أيضًا مفتاحًا لترجمة النصوص عبر <code>/api-key</code>، يُرسل النص المقروء من صورتك إلى ذلك المزوّد، أو إلى مزوّدك الاحتياطي، ليترجمه. لا ترسل صورًا تظهر فيها كلمات مرور أو وثائق هوية أو بطاقات دفع أو معلومات صحية أو أي بيانات حساسة.</p>
         <p><strong>الترجمة التلقائية.</strong> في قناة فعّل فيها مشرف <code>/auto</code>، يقرأ البوت رسائل البوتات الأخرى الجديدة في تلك القناة ويترجم إمبيداتها تلقائيًا، دون أن يطلب كل قارئ ذلك بأمر.</p>
         <p><strong>جسر الترجمة.</strong> في القنوات المربوطة بـ <code>/bridge</code>، يقرأ البوت رسائل الأعضاء العادية (لا رسائل البوتات)، ويترجمها، ويعيد نشرها في القناة المربوطة (وقد تكون في سيرفر آخر) عبر webhook باسم الكاتب وصورته. تُتجاهل المرفقات. ويُنسخ تعديل الرسائل المنقولة وحذفها وتفاعلات الإيموجي عليها إلى النسخة المقابلة. ولمزامنة ذلك يحتفظ البوت في الذاكرة، لأحدث ٣٬٠٠٠ رسالة منقولة على الأكثر، بمعرّفات الرسائل واسم عرض الكاتب ورابط صورته وبصمة قصيرة للنص تُستخدم لاكتشاف التعديل (لا النص نفسه)، ويُمسح ذلك عند إعادة تشغيل البوت. والرسائل المرسلة إلى قنوات في سيرفرات أخرى يراها أعضاء تلك القنوات. ويستطيع أي عضو الانسحاب بالأمر <code>/bridge-optout</code>، فلا ينقل البوت رسائله بعدها في أي سيرفر ولا يرسل نصها إلى مزوّد ترجمة. وتبقى الرسائل التي نُقلت سابقًا، إلا إذا حذف العضو الرسالة الأصلية أو عدّلها فتُزال نسختها.</p>
         <p>لا ترسل عبر الجسر أو أي ميزة ترجمة كلمات مرور أو مفاتيح API أو بيانات دفع أو أرقام هوية أو معلومات صحية أو أي بيانات حساسة. وعلى المشرفين عدم تفعيل الجسر أو الترجمة التلقائية في قنوات يُتوقع فيها تداول هذه البيانات.</p>
@@ -124,6 +130,7 @@
 
         <h2>٣. مزوّدو الترجمة ومفتاح API الخاص بك</h2>
         <p>لا يملك Boomi محرك ترجمة خاصًا به. يُرسل النص المطلوب ترجمته إلى المزوّد الذي اختاره صاحب المفتاح المستخدم، مع تعليمة بترجمته. المزوّدون المدعومون هم DeepL وGoogle Cloud Translation وOpenAI والخدمات المتوافقة معها (Groq وOpenRouter وMistral AI وDeepSeek وGoogle Gemini)، ورابط مخصص متوافق مع OpenAI إن أعددته. وإذا حددت مزوّدًا احتياطيًا فقد يُرسل النص إليه عند فشل مزوّدك الأساسي.</p>
+        <p><strong>مزوّدو الصور.</strong> لترجمة الصور تضيف مفتاحًا منفصلًا عبر <code>/photo-api set</code> لأحد هؤلاء: Groq أو Google Gemini أو OpenAI أو OpenRouter أو Mistral AI أو Google Cloud عبر خدمتي Vision وTranslation. تُرسل صورتك إلى المزوّد الذي تختاره، وتخضع لشروطه وسياسة خصوصيته.</p>
         <p>في الترجمات المطلوبة يكون المزوّد والمفتاح هما لمن أرسل الطلب. وفي الترجمة التلقائية يكونان للمشرف الذي أعدّ الميزة. وفي الجسر تُترجم الرسائل المكتوبة في قناة ما بمزوّد ومفتاح المشرف الذي أعدّ ذلك الطرف من الجسر (وفي الجسر بين سيرفرين: مشرف كل سيرفر لطرفه). يعالج كل مزوّد النص وفق شروطه وسياسة خصوصيته، ولا نتحكم بها. نحن لا نستخدم المحتوى المترجم لتدريب نماذج تعلّم آلي؛ راجع سياسة مزوّدك لمعرفة كيف يتعامل مع ما ترسله إليه.</p>
         <p>نرسل النص إلى مزوّد الترجمة لغرض ترجمته فقط. لكن تعامل المزوّد معه يخضع لشروطه والخطة المرتبطة بالمفتاح. على صاحب المفتاح، وخاصة المشرف الذي يفعّل الترجمة التلقائية أو الجسر، اختيار مزوّد وخطة لا يستخدمان المدخلات في تدريب النماذج. بعض الخطط المجانية قد تفعل ذلك.</p>
 
@@ -136,6 +143,7 @@
 <li><strong>قائمة البوتات المسموحة:</strong> معرّفك مع قائمة البوتات التي تسمح لـ Boomi بترجمة رسائلها لك.</li>
             <li><strong>القاموس الشخصي:</strong> معرّفك مع المصطلحات والبدائل التي تحفظها.</li>
             <li><strong>مفاتيح API:</strong> المفاتيح التي تضيفها، مع المزوّد واختيارك للمزوّد الأساسي والاحتياطي وأي رابط مخصص أو اسم موديل تحدده. تُخزَّن المفاتيح مشفّرة، ولا تُعرض لك كاملة مرة أخرى، ولا تدخل في النسخ الاحتياطية.</li>
+            <li><strong>مفتاح ترجمة الصور:</strong> المفتاح الذي تضيفه عبر <code>/photo-api set</code> مع المزوّد واسم الموديل إن حددته. يُخزَّن مشفّرًا مثل بقية مفاتيحك، ولا يدخل في النسخ الاحتياطية. أما الصور نفسها فلا تُخزَّن.</li>
             <li><strong>إعدادات السيرفر:</strong> للسيرفرات التي يضبط مشرفوها البوت: معرّفات السيرفر والقنوات، واللغة الافتراضية، ولغة الواجهة، وقنوات الترجمة المسموحة، وقنوات الترجمة التلقائية، وإعداد الجسر (بما فيه رموز الربط)، ومعرّفات رسائل الإشعار التي نشرها Boomi في قنوات الجسر، ومعرّف المشرف الذي فعّل الترجمة التلقائية أو الجسر لأن مفتاحه هو المستخدم.</li>
             <li><strong>سجلات الاستخدام:</strong> لكل يوم ومستخدم وسيرفر ونوع مزوّد: عدد طلبات الترجمة وعدد الأحرف. لا تحتوي هذه السجلات على نص رسائل ولا أسماء مستخدمين. وتُحذف تلقائيًا بعد ٩٠ يومًا افتراضيًا. ويحتفظ Boomi أيضًا بمجاميع يومية لعدد الطلبات والأحرف لكل نوع مزوّد، ولا تحتوي على أي معرّف لمستخدم أو سيرفر.</li>
             <li><strong>سجل أخطاء الترجمة التلقائية:</strong> معرّفات السيرفر والقناة، ونوع الخطأ، وتفصيل تقني قصير، وعدّاد. يراه المشرفون عبر <code>/auto log</code> والمالك، ويقتصر على أحدث الإدخالات لكل سيرفر، وتُحذف الإدخالات بعد ١٤ يومًا.</li>
@@ -146,6 +154,7 @@
 
         <h2>٥. التخزين المؤقت للنص المترجم</h2>
         <p>لا تُحفظ الترجمات في قاعدة بيانات أو ملف. لكن لتفادي تكرار الطلبات يحتفظ البوت في الذاكرة بذاكرة مؤقتة (كاش) تحتوي على النص وترجمته. وتُستخدم الذاكرة نفسها لرسائل الجسر وإمبيدات الترجمة التلقائية. وهذه الذاكرة مشتركة بين المستخدمين: إذا سبقت ترجمة النص نفسه إلى اللغة نفسها، فقد تُعاد النتيجة المخزنة لمستخدم آخر دون استدعاء أي مزوّد. وتُمسح الذاكرة عند إعادة تشغيل البوت، وهو يحدث دوريًا (افتراضيًا مرة يوميًا).</p>
+        <p>لا تُحفظ في الذاكرة المؤقتة صورك ولا الترجمات التي يعيدها مزوّد الصور مباشرة. أما النص المقروء من صورتك الذي يترجمه مزوّد النصوص فيُحفظ فيها مثل أي نص آخر.</p>
 
         <h2>٦. ما لا نفعله</h2>
         <ul>
@@ -160,7 +169,7 @@
         <ul>
             <li>تُحفظ التفضيلات والبوتات المسموحة والقواميس وإعدادات السيرفرات وعدّادات الترجمة التلقائية حتى تحذفها أنت أو مشرف، أو تحذفها بـ <code>/delete-my-data</code>، أو حتى تطلب منا حذفها. والاستثناء هو انسحابك من الجسر: يبقى حتى بعد <code>/delete-my-data</code> كي لا تعود رسائلك تُنقل من جديد. وإن أردت إزالته أيضًا فأوقفه بـ <code>/bridge-optout</code> قبل حذف بياناتك.</li>
             <li>تُنسخ هذه السجلات إلى نسخ احتياطية مشفّرة كل بضع ساعات (افتراضيًا كل ٦ ساعات مع الاحتفاظ بآخر ٢٨ نسخة، أي نحو ٧ أيام). لذلك تبقى البيانات المحذوفة في النسخ الاحتياطية إلى أن تنتهي دورتها. ولا تدخل مفاتيح API في النسخ الاحتياطية أبدًا.</li>
-            <li>تبقى مفاتيح API حتى تحذفها بـ <code>/api-key remove</code>.</li>
+            <li>تبقى مفاتيح API حتى تحذفها بـ <code>/api-key remove</code>. ويبقى مفتاح ترجمة الصور حتى تحذفه بـ <code>/photo-api remove</code> أو <code>/delete-my-data</code>.</li>
             <li>تُحفظ سجلات الاستخدام للإحصاءات ومراجعة الاستخدام العادل، وهي لا تحتوي إلا معرّفات وأعدادًا. وتُحذف تلقائيًا بعد ٩٠ يومًا افتراضيًا.</li>
             <li>يُزال الجسر عندما ينفّذ مشرف <code>/bridge remove</code>، أو تُحذف إحدى قناتيه، أو يُزال Boomi من أحد السيرفرين، أو يحذف بياناته المستخدمُ الذي يعمل أحد طرفي الجسر بمفتاحه. ويُزال الجسر بين سيرفرين من السيرفرين معًا، وتُحدَّث الإشعارات التي نشرها Boomi في القنوات لتبيّن أن الجسر توقف. ويمكنك أن تطلب منا حذف بقية إعدادات السيرفر.</li>
         </ul>
@@ -177,6 +186,7 @@
         <h2>١٠. حقوقك وخياراتك</h2>
         <ul>
             <li><code>/api-key remove</code> يحذف مفتاحًا محفوظًا.</li>
+            <li><code>/photo-api remove</code> يحذف مفتاح ترجمة الصور، و<code>/photo-api status</code> يعرض المفتاح المحفوظ.</li>
             <li><code>/glossary remove</code> يحذف مصطلحات القاموس، واحدًا واحدًا أو من ملف.</li>
             <li><code>/setup</code> و<code>/auto disable</code> و<code>/bridge remove</code> تتيح للمشرفين إزالة إعدادات سيرفرهم والترجمة التلقائية والجسر.</li>
 <li><code>/bridge-optout</code> يتيح لأي عضو إيقاف نقل رسائله عبر جسور الترجمة (أو استئنافه) في كل السيرفرات. وبلا خيار يعرض حالتك الحالية.</li>
@@ -191,7 +201,7 @@
         <p>Boomi غير موجّه لمن هم دون ١٣ عامًا، أو دون الحد الأدنى الأعلى الذي تشترطه ديسكورد في بلدك. ولا نجمع عمدًا بيانات منهم، وإذا علمنا بذلك فسنحذفها.</p>
 
         <h2>١٢. التعديلات</h2>
-        <p>قد نحدّث هذه السياسة. يبيّن تاريخ «آخر تحديث» أعلاه أحدث نسخة. وللتعديلات الجوهرية سنعلنها في سيرفر دعم Boomi قبل سريانها بـ ٧ أيام على الأقل. واستمرار استخدام البوت بعد سريان التعديل يعني قبولك السياسة المحدّثة.</p>
+        <p>قد نحدّث هذه السياسة. يبيّن تاريخ «آخر تحديث» أعلاه أحدث نسخة. واستمرار استخدام البوت بعد سريان التعديل يعني قبولك السياسة المحدّثة.</p>
 
         <h2>١٣. التواصل</h2>
         <p>لأي استفسار عن الخصوصية أو طلبات الحذف، راسل givvty74@gmail.com أو انضم إلى سيرفر دعم Boomi (الرابط موجود في صفحة التطبيق على ديسكورد).</p>
